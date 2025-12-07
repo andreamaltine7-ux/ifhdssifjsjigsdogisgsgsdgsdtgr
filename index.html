@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donar a la Caridad</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💝 Donar a la Caridad</h1>
+            <p class="subtitle">Tu generosidad hace la diferencia</p>
+        </header>
+
+        <form id="donation-form">
+            <!-- Información Personal -->
+            <section class="form-section">
+                <h2>Información Personal</h2>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required 
+                        placeholder="tu@email.com"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">¿Por qué donas? *</label>
+                    <textarea 
+                        id="reason" 
+                        name="reason" 
+                        rows="4" 
+                        required 
+                        placeholder="Cuéntanos qué te motiva a donar..."
+                    ></textarea>
+                </div>
+            </section>
+
+            <!-- Monto de Donación -->
+            <section class="form-section">
+                <h2>Monto de Donación</h2>
+                <div class="amount-options">
+                    <button type="button" class="amount-btn" data-amount="10">$10</button>
+                    <button type="button" class="amount-btn" data-amount="25">$25</button>
+                    <button type="button" class="amount-btn" data-amount="50">$50</button>
+                    <button type="button" class="amount-btn" data-amount="100">$100</button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="custom-amount">O ingresa un monto personalizado (USD) *</label>
+                    <div class="amount-input-wrapper">
+                        <span class="currency-symbol">$</span>
+                        <input 
+                            type="number" 
+                            id="custom-amount" 
+                            name="amount" 
+                            min="1" 
+                            step="0.01" 
+                            required 
+                            placeholder="0.00"
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <!-- Información de Pago -->
+            <section class="form-section">
+                <h2>Información de Pago</h2>
+                
+                <div class="form-group">
+                    <label for="card-name">Nombre del Titular *</label>
+                    <input 
+                        type="text" 
+                        id="card-name" 
+                        name="card-name" 
+                        required 
+                        placeholder="NOMBRE APELLIDO"
+                        autocomplete="cc-name"
+                        style="text-transform: uppercase;"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="card-number">
+                        Número de Tarjeta *
+                        <span id="card-icon" class="card-icon">💳 Tarjeta</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="card-number" 
+                        name="card-number" 
+                        required 
+                        placeholder="1234 5678 9012 3456"
+                        maxlength="19"
+                        autocomplete="cc-number"
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="card-expiry">Fecha de Expiración *</label>
+                        <input 
+                            type="text" 
+                            id="card-expiry" 
+                            name="card-expiry" 
+                            required 
+                            placeholder="MM/AA"
+                            maxlength="5"
+                            autocomplete="cc-exp"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="card-cvc">CVV *</label>
+                        <input 
+                            type="text" 
+                            id="card-cvc" 
+                            name="card-cvc" 
+                            required 
+                            placeholder="123"
+                            maxlength="4"
+                            autocomplete="cc-csc"
+                        >
+                    </div>
+                </div>
+
+                <div class="security-note">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 0L2 3V7C2 10.866 4.634 14.168 8 15C11.366 14.168 14 10.866 14 7V3L8 0Z" fill="#4CAF50"/>
+                    </svg>
+                    <span>Pago seguro. Tu información está protegida con encriptación SSL.</span>
+                </div>
+
+                <div class="test-cards">
+                    <p><strong>💡 Tarjetas de prueba:</strong></p>
+                    <ul>
+                        <li>Visa: 4532 1488 0343 6467</li>
+                        <li>Mastercard: 5425 2334 3010 9903</li>
+                        <li>Amex: 3782 822463 10005</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Botón de Envío -->
+            <button type="submit" id="submit-button" class="submit-btn">
+                <span id="button-text">Donar Ahora</span>
+                <span id="spinner" class="spinner hidden"></span>
+            </button>
+
+            <p class="terms">
+                Al hacer clic en "Donar Ahora", aceptas nuestros 
+                <a href="#">términos y condiciones</a> y 
+                <a href="#">política de privacidad</a>.
+            </p>
+        </form>
+
+        <!-- Mensaje de Éxito -->
+        <div id="success-message" class="success-message hidden">
+            <div class="success-icon">✓</div>
+            <h2>¡Gracias por tu donación!</h2>
+            <p>Has donado <strong id="amount-display">$0.00 USD</strong></p>
+            <p>Tu generosidad ayudará a cambiar vidas.</p>
+            <p>Recibirás un recibo por correo electrónico.</p>
+            <button onclick="location.reload()" class="new-donation-btn">Hacer otra donación</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
